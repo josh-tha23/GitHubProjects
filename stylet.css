@@ -1,0 +1,81 @@
+.todoList{
+    margin:0 auto;
+    align-items:center;
+    border:5px solid black;
+    border-style:dashed;
+    background-image:radial-gradient(lightblue,lavender);
+    width:400px;
+    border-radius:10px;
+    padding:20px;
+    box-shadow: 8px 8px 8px rgba(0, 0, 0, 0.2);
+    margin-top:10%;
+}
+body{
+    transition: all 0.3s ease;
+    background-image:radial-gradient(pink,lavender);
+}
+#add{
+    padding:5px;
+    border-radius:10px;
+    font-size:20px;
+}
+#add:hover{
+    cursor:pointer;
+}
+#inputBox{
+    padding:5px;
+    border-radius:10px;
+    font-size:20px;
+}
+#tasks{
+    list-style-type:none;
+    padding: 5px;
+    display:flex;
+    flex-direction:column;
+    align-items:left;
+}
+#tasks li::before{
+    content:"\2022";
+    color:green;
+    font-weight:bold;
+    display:inline-block;
+    width:1em;
+    margin-left:-1em;
+}
+#tasks li{
+    cursor:pointer;
+    font-size:20px;
+    background-color:lightyellow;
+    border-radius:10px;
+    margin:7px;
+    height:30px;
+    padding:2px;
+}
+.close{
+    border-radius:10px;
+    background-color:red;
+    color:lightgray;
+    padding:2px;
+    font-size:25px;
+    float:right;
+    width:10%;
+}
+.close:hover{
+    background-color:darkred;
+    font-size:25px;
+    transform:scale(1.1);
+}
+.strike{
+    text-decoration:line-through;
+    color:red;
+}
+h1{
+    text-align:center;
+    background-image:linear-gradient(purple,blue);
+    background-size:cover;
+    background-clip:text;
+    color:transparent;
+    font:50px 'calibri', sans-serif;
+    font-style:italic;
+    font-weight:bold;
+}
