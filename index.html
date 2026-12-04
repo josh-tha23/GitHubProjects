@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Card</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="portfolio">
+         <h1 style="color: brown;text-decoration: underline;">Welcome to My Portfolio</h1>
+         <p style="font-size:30px">My name is Joshitha VS</p>
+         <p class="logo">J</p>
+        <p>I'm a Computer Science and Engineering student.</p>
+         <div class="skills-section">
+           <button id="skills-btn" class="skills-btn" onclick="toggleSkills()">My Skills</button>
+           <ul id="skills-list" class="grid hidden">
+             <li>HTML</li>
+             <li>CSS</li>
+             <li>JavaScript</li>
+           </ul>
+         </div>
+         <div class="contant-sec">
+             <button id="skills-btn" class="skills-btn" onclick="toggleContact()">Contact Me</button>
+             <p id="contacts" class="contact hidden">Email: joshithavs23@gmail.com</p>
+         </div>
+    </div>
+</body>
+<script>
+  function toggleSkills() {
+      const list = document.getElementById("skills-list");
+      list.classList.toggle("hidden");
+    }
+    function toggleContact() {
+      const contactBtn = document.getElementById("contacts");
+      contactBtn.classList.toggle("hidden");
+    }
+</script>
+
+</html>
