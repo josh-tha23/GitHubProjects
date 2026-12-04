@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Resume Builder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="editor">
+      <h2>Enter Your Details</h2>
+      <input type="text" id="name" placeholder="Full Name" oninput="updateResume()">
+      <input type="text" id="title" placeholder="Job Title (e.g. Web Developer)" oninput="updateResume()">
+      <input type="email" id="email" placeholder="Email Address" oninput="updateResume()">
+      <input type="text" id="phone" placeholder="Phone Number" oninput="updateResume()">
+      
+      <textarea id="summary" rows="3" placeholder="Professional Summary" oninput="updateResume()"></textarea>
+      <textarea id="experience" rows="4" placeholder="Work Experience" oninput="updateResume()"></textarea>
+      <textarea id="education" rows="3" placeholder="Education" oninput="updateResume()"></textarea>
+      <input type="text" id="skills" placeholder="Skills (comma separated, e.g. HTML, CSS, JS)" oninput="updateResume()">
+      
+      <button onclick="window.print()">Download / Print PDF</button>
+    </div>
+
+    <div class="preview" id="resume-preview">
+      <header>
+        <h1 id="prev-name">Joshitha VS</h1>
+        <p id="prev-title" class="subtitle">Job Title</p>
+        <p class="contact">
+          <span id="prev-email">email@example.com</span> | 
+          <span id="prev-phone">+123 456 7890</span>
+        </p>
+      </header>
+
+      <section>
+        <h3>Summary</h3>
+        <p id="prev-summary">Full-stack developer with experience in building responsive web applications.</p>
+      </section>
+
+      <section>
+        <h3>Experience</h3>
+        <p id="prev-experience">simple project experience</p>
+      </section>
+
+      <section>
+        <h3>Education</h3>
+        <p id="prev-education">B.Tech in Computer Science and Engineering</p>
+      </section>
+
+      <section>
+        <h3>Skills</h3>
+        <ul id="prev-skills">
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JavaScript</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
