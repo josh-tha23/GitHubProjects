@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Pricing Cards</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section class="pricing-section">
+    <h1>Choose Your Plan</h1>
+    <p class="subtitle">Simple, transparent pricing that scales with your needs.</p>
+    <div class="billing-toggle">
+      <span>Monthly</span>
+      <label class="switch">
+        <input type="checkbox" id="billing-checkbox" onchange="toggleBilling()">
+        <span class="slider"></span>
+      </label>
+      <span>Yearly <span class="badge">Save 20%</span></span>
+    </div>
+    <div class="cards-grid">
+      <div class="card">
+        <h3>Basic</h3>
+        <div class="price" data-monthly="5" data-yearly="4">
+          <span class="currency">Rs</span>
+          <span class="amount">5</span>
+          <span class="period">/mo</span>
+        </div>
+        <ul class="features">
+          <li>1 Website</li>
+          <li>5 GB Storage</li>
+          <li>Basic Support</li>
+          <li class="disabled">Custom Domain</li>
+        </ul>
+        <button class="btn" onclick="selectPlan('Basic')">Get Started</button>
+      </div>
+
+      <div class="card popular">
+        <div class="popular-tag">Most Popular</div>
+        <h3>Pro</h3>
+        <div class="price" data-monthly="15" data-yearly="12">
+          <span class="currency">Rs</span>
+          <span class="amount">15</span>
+          <span class="period">/mo</span>
+        </div>
+        <ul class="features">
+          <li>5 Websites</li>
+          <li>50 GB Storage</li>
+          <li>Priority Support</li>
+          <li>Free Custom Domain</li>
+        </ul>
+        <button class="btn btn-primary" onclick="selectPlan('Pro')">Choose Pro</button>
+      </div>
+
+      <div class="card">
+        <h3>Enterprise</h3>
+        <div class="price" data-monthly="35" data-yearly="28">
+          <span class="currency">Rs</span>
+          <span class="amount">35</span>
+          <span class="period">/mo</span>
+        </div>
+        <ul class="features">
+          <li>Unlimited Websites</li>
+          <li>200 GB Storage</li>
+          <li>24/7 Dedicated Support</li>
+          <li>Free Custom Domain & SSL</li>
+        </ul>
+        <button class="btn" onclick="selectPlan('Enterprise')">Contact Sales</button>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
