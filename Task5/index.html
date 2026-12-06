@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Testimonials</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section class="testimonials-section">
+    <div class="header">
+      <h1>What Our Clients Say</h1>
+      <p>Real feedback from people who used our services.</p>
+    </div>
+    <div class="testimonials-grid" id="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="quote-icon">“</div>
+        <div class="stars">★★★★★</div>
+        <p class="feedback">"The team delivered our website ahead of schedule and the responsive layout looks great on every device. Highly recommended!"</p>
+        <div class="author">
+          <div class="avatar" style="background-color: #2563eb;">SA</div>
+          <div class="author-info">
+            <h4>Sara Al-Mansoor</h4>
+            <span>Product Designer</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card featured">
+        <div class="quote-icon">“</div>
+        <div class="stars">★★★★★</div>
+        <p class="feedback">
+          "Clean code, fast communication, and zero hassle from start to finish. Our customer inquiries doubled within the first month of launching."
+        </p>
+        <div class="author">
+          <div class="avatar" style="background-color: #16a34a;">RK</div>
+          <div class="author-info">
+            <h4>Rahul Kumar</h4>
+            <span>Startup Founder</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="quote-icon">“</div>
+        <div class="stars">★★★★☆</div>
+        <p class="feedback">
+          "Very easy to work with and super attentive to small UI details. Will definitely come back for our next project."
+        </p>
+        <div class="author">
+          <div class="avatar" style="background-color: #9333ea;">LM</div>
+          <div class="author-info">
+            <h4>Layla Mahmoud</h4>
+            <span>Marketing Lead</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="add-review-box">
+      <h3>Leave Your Feedback</h3>
+      <form id="review-form" onsubmit="addTestimonial(event)">
+        <div class="form-row">
+          <input type="text" id="reviewer-name" placeholder="Your Name" required>
+          <input type="text" id="reviewer-role" placeholder="Your Role (e.g. Developer)" required>
+          <select id="reviewer-rating">
+            <option value="★★★★★">5 Stars (★★★★★)</option>
+            <option value="★★★★☆">4 Stars (★★★★☆)</option>
+            <option value="★★★☆☆">3 Stars (★★★☆☆)</option>
+          </select>
+        </div>
+        <textarea id="reviewer-text" rows="3" placeholder="Write your feedback here..." required></textarea>
+        <button type="submit">Post Feedback</button>
+      </form>
+    </div>
+  </section>
+  <script src="script.js"></script>
+</body>
+</html>
