@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Clock</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Digital Clock</h1>
+  <div class="clock-container">
+    <div id="date" class="date">Wednesday, December 9, 2026</div>
+    <div class="time-box">
+      <span id="hours">00</span>:<span id="minutes">00</span>:<span id="seconds">00</span>
+      <span id="ampm" class="ampm">AM</span>
+    </div>
+
+    <button id="format-btn" onclick="toggleFormat()">Switch to 24-Hour</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

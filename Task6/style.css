@@ -1,0 +1,86 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+h1{
+    position: absolute;
+    top: 130px;
+    font-size:60px;
+    color:transparent;
+    background-image: linear-gradient(lavender,pink);
+    background-clip: text;
+    font-family: 'Times New Roman', Times, serif;
+    font-style: italic;
+}
+body {
+  background-color: #687ba7;
+  color: #f8fafc;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.clock-container {
+  background-color: #1e293b;
+  padding: 40px 55px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  border: 1px solid #334155;
+  text-align: center;
+}
+
+.date {
+  font-size: 18px;
+  color: #94a3b8;
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+}
+
+.time-box {
+  font-size: 64px;
+  font-weight: bold;
+  font-family: 'Courier New', Courier, monospace;
+  color: #38bdf8;
+  text-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+  margin-bottom: 25px;
+}
+
+.ampm {
+  font-size: 24px;
+  color: #e2e8f0;
+  margin-left: 8px;
+}
+
+button {
+  background-color: #38bdf8;
+  color: #0f172a;
+  border: none;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+button:hover {
+  background-color: #7dd3fc;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+@media (max-width: 500px) {
+  .clock-container {
+    padding: 30px 25px;
+  }
+  .time-box {
+    font-size: 44px;
+  }
+  .ampm {
+    font-size: 18px;
+  }
+}
