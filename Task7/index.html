@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Currency Converter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Currency Converter</h1>
+    <div class="inputs">
+      <label for="actual">Amount</label>
+      <input type="number" name="actual" id="actual" value="1" min="0" step="any" />
+      <div class="row">
+        <div>
+          <label for="from-currency">From</label>
+          <select id="from-currency">
+            <option value="USD" selected>USD</option>
+            <option value="EUR">EUR</option>
+            <option value="GBP">GBP</option>
+            <option value="INR">INR</option>
+            <option value="SAR">SAR</option>
+            <option value="AED">AED</option>
+          </select>
+        </div>
+        <button type="button" id="swap-btn" title="swap" aria-label="Swap currencies">⇄</button>
+        <div>
+          <label for="to-currency">To</label>
+          <select id="to-currency">
+            <option value="USD">USD</option>
+            <option value="EUR">EUR</option>
+            <option value="GBP">GBP</option>
+            <option value="INR" selected>INR</option>
+            <option value="SAR">SAR</option>
+            <option value="AED">AED</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="result" id="result">1 KWD = 3.26 USD</div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
