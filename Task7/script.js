@@ -15,7 +15,6 @@ function convert() {
   }
   const inUsd = amount * usdValue[from];
   const converted = inUsd / usdValue[to];
-  const decimals = to === "KWD" ? 3 : 2;
   resultBox.innerText = `${amount} ${from} = ${converted.toFixed(decimals)} ${to}`;
 }
 amountInput.addEventListener("input", convert);
