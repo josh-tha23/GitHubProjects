@@ -15,6 +15,7 @@ function convert() {
   }
   const inUsd = amount * usdValue[from];
   const converted = inUsd / usdValue[to];
+  
   resultBox.innerText = `${amount} ${from} = ${converted.toFixed(2)} ${to}`;
 }
 amountInput.addEventListener("input", convert);
