@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Horizon Institute of Technology — College Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">🎓 Horizon College</div>
+    <nav class="nav-links">
+      <a href="#departments">Departments</a>
+      <a href="#courses">Courses</a>
+      <a href="#faculty">Faculty</a>
+      <a href="#students">Students</a>
+      <a href="#events">Events</a>
+    </nav>
+  </header>
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Empowering Future Innovators</h1>
+      <p>Explore academic departments, degree programs, faculty members, student records, and campus events.</p>
+      <div class="stats-bar">
+        <div class="stat-box"><strong id="stat-depts">4</strong><span>Departments</span></div>
+        <div class="stat-box"><strong id="stat-courses">6</strong><span>Courses</span></div>
+        <div class="stat-box"><strong id="stat-faculty">6</strong><span>Faculty</span></div>
+        <div class="stat-box"><strong id="stat-students">0</strong><span>Students</span></div>
+      </div>
+    </div>
+  </section>
+  <section id="departments" class="section">
+    <h2>Academic Departments</h2>
+    <div id="departments-grid" class="grid-cards"></div>
+  </section>
+  <section id="courses" class="section bg-light">
+    <div class="section-header">
+      <h2>Courses Offered</h2>
+      <select id="course-filter">
+        <option value="All">All Departments</option>
+        <option value="Computer Science">Computer Science</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Business Administration">Business Administration</option>
+        <option value="Mechanical Engineering">Mechanical Engineering</option>
+      </select>
+    </div>
+    <div id="courses-grid" class="grid-cards"></div>
+  </section>
+  <section id="faculty" class="section">
+    <div class="section-header">
+      <h2>Faculty Directory</h2>
+      <input type="text" id="faculty-search" placeholder="Search faculty by name or dept..." />
+    </div>
+    <div id="faculty-grid" class="grid-cards"></div>
+  </section>
+  <section id="students" class="section bg-light">
+    <h2>Student Directory</h2>
+    <div class="student-layout">
+      <!-- Add Student Form -->
+      <form id="student-form" class="student-form">
+        <h3>Register New Student</h3>
+        <input type="text" id="stu-name" placeholder="Student Full Name" required />
+        <input type="text" id="stu-roll" placeholder="Roll No (e.g. CS2026-05)" required />
+        <select id="stu-dept" required>
+          <option value="Computer Science">Computer Science</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Business Administration">Business Administration</option>
+          <option value="Mechanical Engineering">Mechanical Engineering</option>
+        </select>
+        <select id="stu-year" required>
+          <option value="1st Year">1st Year</option>
+          <option value="2nd Year">2nd Year</option>
+          <option value="3rd Year">3rd Year</option>
+          <option value="4th Year">4th Year</option>
+        </select>
+        <button type="submit" class="btn-primary">Add Student</button>
+      </form>
+      <div class="table-wrapper">
+        <table class="student-table">
+          <thead>
+            <tr>
+              <th>Roll No</th>
+              <th>Name</th>
+              <th>Department</th>
+              <th>Year</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="student-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section id="events" class="section">
+    <h2>Upcoming Campus Events</h2>
+    <div id="events-grid" class="grid-cards"></div>
+  </section>
+  <footer class="footer">
+    <p>© 2026 Horizon Institute of Technology • Admissions & Campus Info Portal</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
