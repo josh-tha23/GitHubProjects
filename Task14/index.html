@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Internship Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">💼 InternHub</div>
+    <nav class="nav-links">
+      <a href="#explore">Explore Internships</a>
+      <a href="#tracker">My Applications (<span id="app-count">0</span>)</a>
+    </nav>
+  </header>
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Launch Your Career With Real-World Internships</h1>
+      <p>Browse verified roles, inspect requirements, submit applications, and track your status in one place.</p>
+    </div>
+  </section>
+  <main class="container">
+    <section id="explore" class="section">
+      <div class="filter-bar">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search role or company (e.g. Frontend, Java, TechNova)..." />
+        <select id="domain-filter">
+          <option value="All">All Domains</option>
+          <option value="Web Development">Web Development</option>
+          <option value="Backend / Java">Backend / Java</option>
+          <option value="Data & AI">Data & AI</option>
+          <option value="UI/UX Design">UI/UX Design</option>
+        </select>
+        <select id="mode-filter">
+          <option value="All">All Modes</option>
+          <option value="Remote">Remote</option>
+          <option value="On-site">On-site</option>
+          <option value="Hybrid">Hybrid</option>
+        </select>
+      </div>
+      <div id="internships-grid" class="internships-grid"></div>
+    </section>
+    <section id="tracker" class="section tracker-section">
+      <h2>My Application Tracker</h2>
+      <div id="tracker-empty" class="empty-msg">You haven't applied to any internships yet.</div>
+      <div class="table-wrapper" id="tracker-wrapper">
+        <table class="tracker-table">
+          <thead>
+            <tr>
+              <th>Role</th>
+              <th>Company</th>
+              <th>Applicant</th>
+              <th>Applied Date</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="tracker-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal-box">
+      <button type="button" id="close-modal" class="close-btn">✕</button>
+      <span id="modal-domain" class="badge"></span>
+      <h2 id="modal-title"></h2>
+      <p id="modal-company" class="modal-subtitle"></p>
+      <div class="modal-meta">
+        <span><strong>Location:</strong> <span id="modal-location"></span></span>
+        <span><strong>Duration:</strong> <span id="modal-duration"></span></span>
+        <span><strong>Stipend:</strong> <span id="modal-stipend"></span></span>
+      </div>
+      <p id="modal-desc" class="modal-desc"></p>
+      <p class="modal-skills"><strong>Skills Required:</strong> <span id="modal-skills"></span></p>
+      <hr class="divider" />
+      <form id="apply-form" class="apply-form">
+        <h3>Submit Application</h3>
+        <input type="text" id="applicant-name" placeholder="Full Name" required />
+        <input type="email" id="applicant-email" placeholder="College / Personal Email" required />
+        <input type="url" id="applicant-portfolio" placeholder="GitHub or Portfolio Link (https://...)" required />
+        <button type="submit" class="btn-primary">Confirm & Apply</button>
+      </form>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
