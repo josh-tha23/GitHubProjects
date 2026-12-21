@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DineFlow — Restaurant Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div>
+      <h1 id="nav-rest-name">🍽️ Spice & Grill Restaurant</h1>
+      <p id="nav-rest-meta" class="nav-sub">Salem Main Road, Salmiya • +965 2200 1100 • Open: 11:00 AM – 11:30 PM</p>
+    </div>
+    <nav class="tab-buttons">
+      <button type="button" class="tab-btn active" data-tab="orders-tab">Orders & Billing</button>
+      <button type="button" class="tab-btn" data-tab="menu-tab">Manage Menu</button>
+      <button type="button" class="tab-btn" data-tab="details-tab">Restaurant Details</button>
+    </nav>
+  </header>
+  <main class="container">
+    <section id="orders-tab" class="tab-panel active">
+      <div class="orders-layout">
+        <div class="card">
+          <div class="section-header">
+            <h2>Select Menu Items</h2>
+            <select id="order-cat-filter">
+              <option value="All">All Categories</option>
+              <option value="Starters">Starters</option>
+              <option value="Main Course">Main Course</option>
+              <option value="Beverages">Beverages</option>
+              <option value="Desserts">Desserts</option>
+            </select>
+          </div>
+          <div id="order-menu-grid" class="menu-picker-grid"></div>
+        </div>
+        <aside class="card bill-panel">
+          <h2>Customer Order & Billing</h2>
+          <div class="customer-inputs">
+            <input type="text" id="cust-name" placeholder="Customer Name (e.g. Arun)" />
+            <input type="text" id="table-no" placeholder="Table No (e.g. T-04)" />
+          </div>
+          <ul id="order-items-list" class="order-items-list"></ul>
+          <p id="empty-order-msg" class="empty-msg">Click any menu item to add it to the order.</p>
+          <div class="bill-summary">
+            <div class="bill-row">
+              <span>Subtotal:</span>
+              <strong id="subtotal-amt">0.000 INR</strong>
+            </div>
+            <div class="bill-row">
+              <span>Service & Tax (<span id="tax-rate-label">5</span>%):</span>
+              <strong id="tax-amt">0.000 INR</strong>
+            </div>
+            <div class="bill-row grand-total">
+              <span>Grand Total:</span>
+              <strong id="grand-total-amt">0.000 INR</strong>
+            </div>
+            <div class="bill-actions">
+              <button type="button" id="generate-bill-btn" class="btn-primary">Generate Bill</button>
+              <button type="button" id="clear-order-btn" class="btn-secondary">Clear</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <div class="card history-card">
+        <h2>Recent Bills History</h2>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Bill #</th>
+                <th>Customer</th>
+                <th>Table</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="bills-tbody"></tbody>
+          </table>
+        </div>
+        <p id="empty-bills-msg" class="empty-msg">No bills generated yet.</p>
+      </div>
+    </section>
+    <section id="menu-tab" class="tab-panel">
+      <div class="menu-admin-layout">
+        <div class="card">
+          <h2 id="menu-form-title">Add Menu Item</h2>
+          <form id="menu-form" class="stacked-form">
+            <label for="item-name">Dish Name</label>
+            <input type="text" id="item-name" placeholder="e.g. Chicken Biryani" required />
+            <label for="item-category">Category</label>
+            <select id="item-category" required>
+              <option value="Starters">Starters</option>
+              <option value="Main Course">Main Course</option>
+              <option value="Beverages">Beverages</option>
+              <option value="Desserts">Desserts</option>
+            </select>
+            <label for="item-price">Price (INR)</label>
+            <input type="number" id="item-price" placeholder="e.g. 2.500" step="0.001" min="0.001" required />
+            <div class="form-btns">
+              <button type="submit" id="menu-submit-btn" class="btn-primary">Add Item</button>
+              <button type="button" id="menu-cancel-btn" class="btn-secondary hidden">Cancel</button>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Menu Items List</h2>
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Dish Name</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-menu-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="details-tab" class="tab-panel">
+      <div class="card details-card">
+        <h2>Manage Restaurant Details</h2>
+        <form id="details-form" class="stacked-form">
+          <label for="rest-name">Restaurant Name</label>
+          <input type="text" id="rest-name" required />
+
+          <label for="rest-address">Address</label>
+          <input type="text" id="rest-address" required />
+
+          <label for="rest-phone">Contact Phone</label>
+          <input type="text" id="rest-phone" required />
+          <label for="rest-hours">Opening Hours</label>
+          <input type="text" id="rest-hours" required />
+          <label for="rest-tax">Tax / Service Charge (%)</label>
+          <input type="number" id="rest-tax" min="0" max="50" step="0.1" required />
+          <button type="submit" class="btn-primary">Save Restaurant Details</button>
+          <p id="details-saved-msg" class="saved-msg"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <div id="receipt-modal" class="modal-overlay hidden">
+    <div class="receipt-box">
+      <div id="receipt-content"></div>
+      <div class="receipt-actions">
+        <button type="button" onclick="window.print()" class="btn-primary">Print Receipt</button>
+        <button type="button" id="close-receipt-btn" class="btn-secondary">Close</button>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
