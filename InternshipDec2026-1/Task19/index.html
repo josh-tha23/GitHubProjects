@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colour Palette Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">🎨 ChromaGen — Colour Palette Generator</div>
+    <div class="controls">
+      <button type="button" id="generate-btn" class="btn-primary">Generate Palette (Space)</button>
+      <button type="button" id="save-btn" class="btn-secondary">Save Palette</button>
+    </div>
+  </header>
+  <main id="palette-container" class="palette-container"></main>
+  <section class="saved-section">
+    <h2>Saved Palettes</h2>
+    <p id="no-saved-msg" class="empty-msg">No saved palettes yet. Click "Save Palette" to bookmark your favorite combinations.</p>
+    <div id="saved-list" class="saved-list"></div>
+  </section>
+  <div id="toast" class="toast hidden">Copied to clipboard!</div>
+  <script src="script.js"></script>
+</body>
+</html>
